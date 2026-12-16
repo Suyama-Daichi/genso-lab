@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>げんそラボ</title>
+  <meta name="description" content="元素の性質と数字で遊ぶ、毎日の化学ゲーム">
+  <meta name="theme-color" content="#14162b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">げんそ<span>ラボ</span></div>
+    <div class="badges">
+      <span class="badge" id="streakBadge" title="連続日数">🔥 0</span>
+      <span class="badge" id="levelBadge" title="レベル">Lv.1</span>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs">
+    <button data-tab="daily" class="active"><span>🔍</span>今日の元素</button>
+    <button data-tab="hilo"><span>⚖️</span>ハイ＆ロー</button>
+    <button data-tab="dex"><span>📖</span>図鑑</button>
+    <button data-tab="me"><span>🏅</span>記録</button>
+  </nav>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-body"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
