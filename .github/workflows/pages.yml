@@ -23,8 +23,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      # このリポジトリは SHA-256 形式で、actions/checkout が取得できないため、tarball で取り出す
+      - name: Download source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" > source.tar.gz
+          tar xzf source.tar.gz --strip-components=1
+          rm source.tar.gz
+          ls public
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
