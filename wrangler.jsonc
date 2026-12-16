@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "genso-lab",
+  "compatibility_date": "2026-12-16",
+  // 静的ファイルだけを配信する（Workerのコードはなし）
+  "assets": {
+    "directory": "./public"
+  }
+}

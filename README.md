@@ -10,11 +10,17 @@
 
 ## ローカルで動かす
 ```
-npx serve .        # または python3 -m http.server
+npx serve public   # または python3 -m http.server -d public
 ```
 Service Worker の都合で、file:// ではなく http(s) で開くこと。
 
+## デプロイ
+Cloudflare Workers の静的アセットとして配信する（設定は `wrangler.jsonc`）。
+```
+npx wrangler deploy
+```
+
 ## データ
-- `elements.js`: 118元素。数値は [Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON)（CC BY-SA 3.0、Wikipedia由来）から生成。融点・沸点はKから℃に換算。
-- `facts.js`: 身近な元素の豆知識（手書き）。
+- `public/elements.js`: 118元素。数値は [Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON)（CC BY-SA 3.0、Wikipedia由来）から生成。融点・沸点はKから℃に換算。
+- `public/facts.js`: 身近な元素の豆知識（手書き）。
 - 保存は端末の localStorage のみ（サーバーなし）。
