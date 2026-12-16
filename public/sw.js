@@ -1,5 +1,5 @@
 // オフラインでも遊べるように、アプリ本体をキャッシュする
-const CACHE = 'genso-lab-v1';
+const CACHE = 'genso-lab-v2';
 const FILES = [
   './', './index.html', './style.css', './app.js', './elements.js', './facts.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
